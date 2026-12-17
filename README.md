@@ -1,90 +1,76 @@
-# React + Vite + Hono + Cloudflare Workers
+# React + TypeScript + Vite + Hono (Cloudflare Workers)
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/vite-react-template)
+A minimal full-stack starter template combining a **React 19 + TypeScript + Vite 6** frontend with a **Hono** API worker deployed on **Cloudflare Workers**.
 
-This template provides a minimal setup for building a React application with TypeScript and Vite, designed to run on Cloudflare Workers. It features hot module replacement, ESLint integration, and the flexibility of Workers deployments.
+## Tech Stack
 
-![React + TypeScript + Vite + Cloudflare Workers](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/fc7b4b62-442b-4769-641b-ad4422d74300/public)
+- **Frontend:** React 19, TypeScript 5.8, Vite 6
+- **Backend / Edge API:** Hono 4 (`src/worker/index.ts`)
+- **Edge Platform:** Cloudflare Workers & Wrangler 4 (`@cloudflare/vite-plugin`)
+- **Linting:** ESLint 9 with React Hooks & TypeScript ESLint
 
-<!-- dash-content-start -->
+## Project Structure
 
-🚀 Supercharge your web development with this powerful stack:
-
-- [**React**](https://react.dev/) - A modern UI library for building interactive interfaces
-- [**Vite**](https://vite.dev/) - Lightning-fast build tooling and development server
-- [**Hono**](https://hono.dev/) - Ultralight, modern backend framework
-- [**Cloudflare Workers**](https://developers.cloudflare.com/workers/) - Edge computing platform for global deployment
-
-### ✨ Key Features
-
-- 🔥 Hot Module Replacement (HMR) for rapid development
-- 📦 TypeScript support out of the box
-- 🛠️ ESLint configuration included
-- ⚡ Zero-config deployment to Cloudflare's global network
-- 🎯 API routes with Hono's elegant routing
-- 🔄 Full-stack development setup
-- 🔎 Built-in Observability to monitor your Worker
-
-Get started in minutes with local development or deploy directly via the Cloudflare dashboard. Perfect for building modern, performant web applications at the edge.
-
-<!-- dash-content-end -->
+```text
+vite-react-template/
+├── index.html                  # HTML shell mounting src/react-app/main.tsx
+├── src/
+│   ├── react-app/              # React client application & static assets
+│   │   ├── main.tsx
+│   │   ├── App.tsx
+│   │   └── App.css / index.css
+│   └── worker/
+│       └── index.ts            # Hono Cloudflare Worker API entry point
+├── wrangler.json               # Cloudflare Worker & SPA asset configuration
+├── vite.config.ts              # Vite + Cloudflare plugin configuration
+├── eslint.config.js            # ESLint flat config
+└── package.json
+```
 
 ## Getting Started
 
-To start a new project with this template, run:
+### Prerequisites
+- Node.js 18+
+- npm
+
+### Installation
 
 ```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/vite-react-template
-```
-
-A live deployment of this template is available at:
-[https://react-vite-template.templates.workers.dev](https://react-vite-template.templates.workers.dev)
-
-## Development
-
-Install dependencies:
-
-```bash
+git clone https://github.com/wvwt9I0J/vite-react-template.git
+cd vite-react-template
 npm install
 ```
 
-Start the development server with:
+### Development
+
+Start the Vite dev server (with Worker integration and HMR):
 
 ```bash
 npm run dev
 ```
 
-Your application will be available at [http://localhost:5173](http://localhost:5173).
+Open `http://localhost:5173` in your browser.
 
-## Production
+## Available Scripts
 
-Build your project for production:
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start local development server with HMR |
+| `npm run build` | Type-check (`tsc -b`) and build client & worker bundles |
+| `npm run preview` | Build and preview the production output locally |
+| `npm run lint` | Run ESLint across the repository |
+| `npm run cf-typegen` | Generate Cloudflare Worker binding types via Wrangler |
+| `npm run check` | Type-check, build, and run `wrangler deploy --dry-run` |
+| `npm run deploy` | Deploy to Cloudflare Workers (`wrangler deploy`) |
 
-```bash
-npm run build
-```
-
-Preview your build locally:
-
-```bash
-npm run preview
-```
-
-Deploy your project to Cloudflare Workers:
+## Deployment
 
 ```bash
 npm run build && npm run deploy
 ```
 
-Monitor your workers:
+Monitor live Worker logs with:
 
 ```bash
 npx wrangler tail
 ```
-
-## Additional Resources
-
-- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Vite Documentation](https://vitejs.dev/guide/)
-- [React Documentation](https://reactjs.org/)
-- [Hono Documentation](https://hono.dev/)
